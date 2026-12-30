@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / "src" / "actl_job_applications"
+PACKAGE = ROOT / "src" / "orberad_job_applications"
 STATIC = PACKAGE / "static"
 SCRIPTS = sorted(STATIC.rglob("*.js"))
 CSS = (STATIC / "apps.css").read_text()

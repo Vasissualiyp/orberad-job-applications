@@ -10,10 +10,10 @@ import weakref
 from collections.abc import Iterator
 from typing import Any, BinaryIO
 
-from agentctl_core.web.http import HttpError, Request, Response
+from orberad.web.http import HttpError, Request, Response
 
-from actl_job_applications import files, rows
-from actl_job_applications.web import errors, tracker
+from orberad_job_applications import files, rows
+from orberad_job_applications.web import errors, tracker
 
 SLOTS = 2
 _slots = threading.BoundedSemaphore(SLOTS)

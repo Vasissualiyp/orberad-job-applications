@@ -1,4 +1,4 @@
-"""The Job applications plugin of agentctl-core."""
+"""The Job applications plugin of orberad."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ class _Contributor:
     optional = ("command-bridge",)
 
     def register(self, api: Any) -> None:
-        from actl_job_applications import assets, service, surfaces
+        from orberad_job_applications import assets, service, surfaces
 
         surfaces.register(api, service.register(api))
         assets.register(api)

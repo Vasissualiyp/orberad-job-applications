@@ -1,15 +1,15 @@
 """What the plugin gives the web server and the command line: routes, rate limits, the command
-`actl job-applications`, `@app:` in messages and the fleet tool."""
+`orberad job-applications`, `@app:` in messages and the fleet tool."""
 
 from __future__ import annotations
 
 from typing import Any
 
-from agentctl_core.kernel.contrib import CliCommand, Policy, RateCategory, Route
-from agentctl_core.kernel.lazy import lazy
+from orberad.kernel.contrib import CliCommand, Policy, RateCategory, Route
+from orberad.kernel.lazy import lazy
 
-from actl_job_applications import mcp_tool, refs
-from actl_job_applications.service import Client
+from orberad_job_applications import mcp_tool, refs
+from orberad_job_applications.service import Client
 
 BASE = "/api/x/job-applications/"
 _RATES = (
@@ -67,14 +67,14 @@ def register(api: Any, client: Client) -> None:
     for name, per_minute in _RATES:
         api.points.contribute("core.rate_limits", RateCategory(name, per_minute))
     for method, path, target, policy in ROUTES:
-        handler = lazy(f"actl_job_applications.{target}")
+        handler = lazy(f"orberad_job_applications.{target}")
         api.points.contribute("core.routes", Route(method, BASE + path, handler, policy))
     api.points.contribute(
         "core.cli",
         CliCommand(
             name="job-applications",
             help="job applications: list, show, download",
-            target="actl_job_applications.cli:COMMAND",
+            target="orberad_job_applications.cli:COMMAND",
             # an agent reads through the fleet tool, which gives it only what it was given
             inside_agent="refuse",
         ),

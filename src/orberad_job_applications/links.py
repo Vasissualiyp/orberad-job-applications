@@ -3,14 +3,14 @@ plugin's state).
 
 An application is given by a person's own act: starting the agent from it, or typing its
 `@app:<id>` into a message to the agent. These links are all an agent's access rests on. The
-`refs` of an agent's record are not: `actl new --ref` sets them, and an agent can run it."""
+`refs` of an agent's record are not: `orberad new --ref` sets them, and an agent can run it."""
 
 from __future__ import annotations
 
-from agentctl_core.kernel.clock import Clock, iso
-from agentctl_core.kernel.store import JsonStore
+from orberad.kernel.clock import Clock, iso
+from orberad.kernel.store import JsonStore
 
-from actl_job_applications import rows
+from orberad_job_applications import rows
 
 REF_KEY = "job-applications"  # in the record of an agent: the application its card belongs to
 MAX_PER_AGENT = 50

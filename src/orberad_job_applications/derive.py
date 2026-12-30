@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from actl_job_applications import stages
+from orberad_job_applications import stages
 
 Row = dict[str, Any]
 

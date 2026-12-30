@@ -8,8 +8,8 @@ from pathlib import Path
 
 import pytest
 import ui
-from agentctl_core.agents import records
-from agentctl_core.testing import browser, plugins, web
+from orberad.agents import records
+from orberad.testing import browser, plugins, web
 from playwright.sync_api import expect
 from support import ROOT
 
@@ -30,11 +30,11 @@ class _Real:
 def real(bridge_tree, real_tmux_bin, request, tmp_path, monkeypatch):
     fake = request.getfixturevalue("fake_bridge")  # there only with the bridge
     fake.area("apps", AREA)
-    home = plugins.home_with([ROOT, bridge_tree], tmp_path / "actl-real")
+    home = plugins.home_with([ROOT, bridge_tree], tmp_path / "orberad-real")
     fake.write_config(home)
-    monkeypatch.setenv("ACTL_HOME", str(home))
+    monkeypatch.setenv("ORBERAD_HOME", str(home))
     (Path.home() / "applications" / "ex-007").mkdir(parents=True)
-    with web.ServerProcess(env={"ACTL_HOME": str(home)}) as running:
+    with web.ServerProcess(env={"ORBERAD_HOME": str(home)}) as running:
         try:
             yield _Real(running), fake
         finally:

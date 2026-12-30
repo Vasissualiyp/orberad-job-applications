@@ -11,7 +11,7 @@ import pytest
 import ui
 from playwright.sync_api import expect
 
-from actl_job_applications.testing import dataset
+from orberad_job_applications.testing import dataset
 
 ACTIVE = ["ex-007", "ex-012", "ex-009", "ex-002", "ex-008", "ex-010"]  # by priority
 

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import * as S from '../../src/actl_job_applications/static/logic/stages.js';
+import * as S from '../../src/orberad_job_applications/static/logic/stages.js';
 
 const fixture = JSON.parse(
   readFileSync(new URL('../fixtures/stages.json', import.meta.url), 'utf8'),

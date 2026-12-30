@@ -9,9 +9,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from actl_job_applications import mcp_tool
-from actl_job_applications.testing import DEMO
 from helpers import boot, plugin_contributors
+from orberad_job_applications import mcp_tool
+from orberad_job_applications.testing import DEMO
 
 
 def _caller(ref="box1/k1", refs=None, spawned_by=None, origin="user", started_at=""):

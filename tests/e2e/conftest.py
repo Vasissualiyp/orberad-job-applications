@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 import pytest
-from agentctl_core.testing import browser
+from orberad.testing import browser
 
 pytest.importorskip("playwright.sync_api")
 

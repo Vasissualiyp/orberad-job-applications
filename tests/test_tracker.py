@@ -3,15 +3,15 @@
 from __future__ import annotations
 
 import pytest
-from agentctl_core.kernel.clock import FakeClock
+from orberad.kernel.clock import FakeClock
 
 import standin_bridge
-from actl_job_applications import bridge_source
-from actl_job_applications.settings import Settings
-from actl_job_applications.sources import RowField
-from actl_job_applications.testing import FakeSource
-from actl_job_applications.tracker import TrackerError
 from helpers import tracker
+from orberad_job_applications import bridge_source
+from orberad_job_applications.settings import Settings
+from orberad_job_applications.sources import RowField
+from orberad_job_applications.testing import FakeSource
+from orberad_job_applications.tracker import TrackerError
 
 
 @pytest.fixture

@@ -7,10 +7,10 @@ import logging
 from collections.abc import Callable
 from typing import Any
 
-from agentctl_core.kernel.clock import Clock
+from orberad.kernel.clock import Clock
 
-from actl_job_applications.settings import Settings
-from actl_job_applications.sources import Source, SourceError
+from orberad_job_applications.settings import Settings
+from orberad_job_applications.sources import Source, SourceError
 
 _NEGATIVE_S = 60
 

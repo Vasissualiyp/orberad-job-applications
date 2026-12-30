@@ -1,5 +1,5 @@
 """A real server: real backend, real command-bridge with its fake program, real tmux, the fake
-agent and a real `actl mcp`."""
+agent and a real `orberad mcp`."""
 
 from __future__ import annotations
 
@@ -10,14 +10,14 @@ import sys
 from pathlib import Path
 
 import pytest
-from agentctl_core.agents import records
-from agentctl_core.testing import plugins, web
+from orberad.agents import records
+from orberad.testing import plugins, web
 
-from actl_job_applications import mcp_tool
+from orberad_job_applications import mcp_tool
 from process_helpers import Mcp, wait_for
 from test_contract import AREA, ROOT
 
-AGENT_NEW = (sys.executable, "-P", "-m", "agentctl_core", "new", "--json", "-k", "fake", "-C")
+AGENT_NEW = (sys.executable, "-P", "-m", "orberad", "new", "--json", "-k", "fake", "-C")
 BASE = "/api/x/job-applications/"
 
 
@@ -25,10 +25,10 @@ BASE = "/api/x/job-applications/"
 def real(bridge_tree, real_tmux_bin, request, tmp_path, monkeypatch):
     fake = request.getfixturevalue("fake_bridge")  # there only with the bridge
     fake.area("apps", AREA)
-    home = plugins.home_with([ROOT, bridge_tree], tmp_path / "actl-real")
+    home = plugins.home_with([ROOT, bridge_tree], tmp_path / "orberad-real")
     fake.write_config(home)
-    env = {"ACTL_HOME": str(home)}
-    monkeypatch.setenv("ACTL_HOME", str(home))
+    env = {"ORBERAD_HOME": str(home)}
+    monkeypatch.setenv("ORBERAD_HOME", str(home))
     (Path.home() / "applications" / "ex-007").mkdir(parents=True)
     with web.ServerProcess(env=env) as running:
         try:
@@ -105,7 +105,7 @@ def test_from_the_list_to_the_agent(real):
 def _new_by_an_agent(env: dict, by: str, *words: str) -> subprocess.CompletedProcess:
     return subprocess.run(
         [*AGENT_NEW, *words, "hi"],
-        env={**os.environ, **env, "ACTL_AGENT": by.split("/", 1)[1]},
+        env={**os.environ, **env, "ORBERAD_AGENT": by.split("/", 1)[1]},
         capture_output=True,
         text=True,
         timeout=60,

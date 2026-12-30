@@ -7,10 +7,10 @@ import os
 from pathlib import Path
 from typing import Any
 
-from agentctl_core.kernel.contrib import AssetBundle
+from orberad.kernel.contrib import AssetBundle
 
-from actl_job_applications.sources import SOURCES_POINT, Source
-from actl_job_applications.testing import FakeSource
+from orberad_job_applications.sources import SOURCES_POINT, Source
+from orberad_job_applications.testing import FakeSource
 
 
 class _Sample:
@@ -27,7 +27,7 @@ class _Sample:
 
 class _Faulty(FakeSource):
     def _call(self, verb: str, params: dict[str, Any]) -> None:
-        wrong = Path(os.environ["ACTL_JA_FAULTS"]).read_text().strip()
+        wrong = Path(os.environ["ORBERAD_JA_FAULTS"]).read_text().strip()
         name, _, kind = wrong.partition(":")
         self.fail = {name: kind} if kind else {}
         super()._call(verb, params)
@@ -40,7 +40,7 @@ class _Flaky:
     optional = ()
 
     def register(self, api: Any) -> None:
-        if not os.environ.get("ACTL_JA_FAULTS"):
+        if not os.environ.get("ORBERAD_JA_FAULTS"):
             return
         found = _Faulty(workdir_root=api.paths.plugin_state_dir / self.owner).source()
         fields = {**found.__dict__, "id": "flaky", "label": "Flaky data"}

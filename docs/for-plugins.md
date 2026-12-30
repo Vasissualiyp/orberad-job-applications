@@ -1,4 +1,4 @@
-# actl-job-applications for other plugins
+# orberad-job-applications for other plugins
 
 **Service** `job-applications.client` 1.0 (`Error` with `status`, `code`, `message`):
 
@@ -15,7 +15,7 @@
 
 **Server points**
 
-- `job-applications.sources`: `actl_job_applications.sources.Source(id, label, list, show,
+- `job-applications.sources`: `orberad_job_applications.sources.Source(id, label, list, show,
   available, features, fetch, step, batch, ask, cached_list)`; the answers have the shapes of
   [contract.md](contract.md), and errors are `SourceError(kind, message)`.
 - `job-applications.row_fields`: `RowField(id, fn, budget_ms=50)`; `fn(rows)` returns

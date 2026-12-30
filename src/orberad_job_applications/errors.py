@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from actl_job_applications import rows
-from actl_job_applications.sources import HTTP_BY_KIND, SourceError
+from orberad_job_applications import rows
+from orberad_job_applications.sources import HTTP_BY_KIND, SourceError
 
 TEXT = {
     "not_configured": "Connect a source: in config.toml, set command under "

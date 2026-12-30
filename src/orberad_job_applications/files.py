@@ -11,11 +11,11 @@ import unicodedata
 import zipfile
 from typing import Any, BinaryIO
 
-from agentctl_core.kernel import redact
-from agentctl_core.kernel.text import safe_name
+from orberad.kernel import redact
+from orberad.kernel.text import safe_name
 
-from actl_job_applications.rows import valid_id, valid_key
-from actl_job_applications.sources import HTTP_BY_KIND, Source, SourceError
+from orberad_job_applications.rows import valid_id, valid_key
+from orberad_job_applications.sources import HTTP_BY_KIND, Source, SourceError
 
 _TEXT_NAMES = (".md", ".txt", ".csv", ".json", ".tex", ".yaml", ".yml")
 _MIME = re.compile(r"[\w.+-]{1,40}/[\w.+-]{1,60}")

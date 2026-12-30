@@ -7,7 +7,7 @@ import zipfile
 
 import pytest
 
-from actl_job_applications import routes_files
+from orberad_job_applications import routes_files
 from serving import serving
 
 

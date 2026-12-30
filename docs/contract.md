@@ -2,7 +2,7 @@
 
 What an assistant has to answer so that the Applications page can show and change job
 applications. It is an area of the command-bridge contract
-(`docs/contract.md` of actl-command-bridge, section 9): how a verb is called, how answers, errors
+(`docs/contract.md` of orberad-command-bridge, section 9): how a verb is called, how answers, errors
 and downloads travel, is written there. A program that offers the area lists `"apps": "1.0"` in
 `describe.areas`.
 

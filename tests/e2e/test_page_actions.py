@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import ui
-from agentctl_core.web.fixture import agent_refs
+from orberad.web.fixture import agent_refs
 from playwright.sync_api import expect
 
 
@@ -149,7 +149,7 @@ def test_an_application_carried_into_a_message_box(desktop, server):
     desktop.locator(".turn").first.wait_for()
     desktop.evaluate(
         """async () => {
-          const { dnd } = await import('@actl/sdk');
+          const { dnd } = await import('@orberad/sdk');
           const source = document.createElement('button');
           source.textContent = 'An application';
           source.style.cssText = 'position:fixed;left:80px;top:8px;z-index:50';

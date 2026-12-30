@@ -10,7 +10,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any, BinaryIO
 
-from agentctl_core.kernel.errors import PointError
+from orberad.kernel.errors import PointError
 
 SOURCES_POINT = "job-applications.sources"
 ROW_FIELDS_POINT = "job-applications.row_fields"

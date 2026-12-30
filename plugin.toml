@@ -25,5 +25,5 @@ files = ["<state>/plugins/job-applications (your tags and stars, which applicati
 programs = ["your assistant, through the command-bridge plugin"]
 
 [entry]
-python = "actl_job_applications:contributor"
-node = "actl_job_applications.node:contributor"
+python = "orberad_job_applications:contributor"
+node = "orberad_job_applications.node:contributor"

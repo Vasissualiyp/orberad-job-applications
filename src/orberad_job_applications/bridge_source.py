@@ -7,7 +7,7 @@ from collections.abc import Callable
 from contextlib import contextmanager
 from typing import Any, BinaryIO
 
-from actl_job_applications.sources import Source, SourceError
+from orberad_job_applications.sources import Source, SourceError
 
 _SHOW_TTL = 30
 _ASK_TIMEOUT = 20

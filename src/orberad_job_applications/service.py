@@ -8,12 +8,12 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any, BinaryIO
 
-from agentctl_core.kernel.contrib import SettingsSchema
+from orberad.kernel.contrib import SettingsSchema
 
-from actl_job_applications import bridge_source, derive, settings, sources, stages
-from actl_job_applications.links import Links
-from actl_job_applications.notes import Notes
-from actl_job_applications.tracker import Tracker, TrackerError
+from orberad_job_applications import bridge_source, derive, settings, sources, stages
+from orberad_job_applications.links import Links
+from orberad_job_applications.notes import Notes
+from orberad_job_applications.tracker import Tracker, TrackerError
 
 CLIENT_SERVICE = "job-applications.client"
 CLIENT_VERSION = "1.0"

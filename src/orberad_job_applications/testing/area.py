@@ -1,12 +1,12 @@
 """The bridge area `apps` over the invented data set, for the fake program of
-`actl_command_bridge.testing` and for test doubles of the bridge."""
+`orberad_command_bridge.testing` and for test doubles of the bridge."""
 
 from __future__ import annotations
 
 from typing import Any
 
-from actl_job_applications.sources import SourceError
-from actl_job_applications.testing import dataset
+from orberad_job_applications.sources import SourceError
+from orberad_job_applications.testing import dataset
 
 VERBS = {
     "list": {"ttl": 60},

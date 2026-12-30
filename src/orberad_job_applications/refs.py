@@ -13,11 +13,11 @@ import time
 from collections import deque
 from typing import Any
 
-from agentctl_core.kernel.contrib import RefResolver
+from orberad.kernel.contrib import RefResolver
 
-from actl_job_applications import derive, rows
-from actl_job_applications.links import Links
-from actl_job_applications.tracker import Tracker
+from orberad_job_applications import derive, rows
+from orberad_job_applications.links import Links
+from orberad_job_applications.tracker import Tracker
 
 PREFIX = "app"
 _WINDOW_S = 30.0
@@ -76,7 +76,7 @@ def _from_a_person(data: dict) -> bool:
         data.get("surface") == "web"
         and bool(data.get("device"))
         and not data.get("from")
-        and not text.startswith("[actl-message")
+        and not text.startswith("[orberad-message")
     )
 
 

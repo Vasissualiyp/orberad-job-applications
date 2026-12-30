@@ -7,14 +7,14 @@ import json
 from pathlib import Path
 
 import pytest
-from agentctl_core.testing import plugins, web
+from orberad.testing import plugins, web
 
-from actl_job_applications import sources
-from actl_job_applications.settings import SCHEMA
+from orberad_job_applications import sources
+from orberad_job_applications.settings import SCHEMA
 
 ROOT = Path(__file__).resolve().parents[1]
 ID = "job-applications"
-AREA = "actl_job_applications.testing.area"
+AREA = "orberad_job_applications.testing.area"
 FILE_ONLY = {
     "source": "demo",
     "start_host": "box2",
@@ -119,7 +119,7 @@ def test_the_web_refuses_every_file_only_setting(tmp_path, args):
     assert "agent_tools" not in held
     assert all(r.get("x-restart") for k, r in held.items() if k not in FILE_ONLY)
     home = plugins.home_with(ROOT, tmp_path / "settings")
-    with web.ServerProcess(*args, env={"ACTL_HOME": str(home)}) as server:
+    with web.ServerProcess(*args, env={"ORBERAD_HOME": str(home)}) as server:
         http = web.pair(server.url, server.pair_link)
 
         def save(values: dict) -> int:

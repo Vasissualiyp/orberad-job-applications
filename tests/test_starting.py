@@ -6,11 +6,11 @@ from types import SimpleNamespace
 
 import pytest
 
-from actl_job_applications import starting
-from actl_job_applications.errors import TrackerError
-from actl_job_applications.settings import Settings
-from actl_job_applications.testing import FakeSource
 from helpers import row, tracker
+from orberad_job_applications import starting
+from orberad_job_applications.errors import TrackerError
+from orberad_job_applications.settings import Settings
+from orberad_job_applications.testing import FakeSource
 
 
 class _Backend:

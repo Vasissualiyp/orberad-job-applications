@@ -60,7 +60,7 @@ TAG_SAMPLES = (
 
 
 def _built() -> dict:
-    from actl_job_applications import stages
+    from orberad_job_applications import stages
 
     data = {name: getattr(stages, name) for name in NAMES}
     data["TAG_SAMPLES"] = TAG_SAMPLES
@@ -75,7 +75,7 @@ def test_fixture_equals_stages():
 
 
 def test_clean_tags_agrees_with_the_samples():
-    from actl_job_applications import notes
+    from orberad_job_applications import notes
 
     for typed, stored in TAG_SAMPLES:
         try:

@@ -9,10 +9,10 @@ import re
 from datetime import date
 from typing import Any
 
-from agentctl_core.kernel import redact
-from agentctl_core.kernel.text import cap, one_line, safe_name
+from orberad.kernel import redact
+from orberad.kernel.text import cap, one_line, safe_name
 
-from actl_job_applications import stages
+from orberad_job_applications import stages
 
 _HOME = re.compile(r"/home/[^/\s\"']+/")
 _AT = re.compile(r"\d{4}-\d\d-\d\d([ T]\d\d:\d\d(:\d\d(\.\d+)?)?(Z|[+-]\d\d:?\d\d)?)?")

@@ -8,19 +8,19 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
-from agentctl_core.builtin import contributors, disabled_owners
-from agentctl_core.kernel.boot import Booted
-from agentctl_core.kernel.boot import boot as core_boot
-from agentctl_core.kernel.clock import FakeClock
-from agentctl_core.kernel.config import load
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.kernel.store import JsonStore
+from orberad.builtin import contributors, disabled_owners
+from orberad.kernel.boot import Booted
+from orberad.kernel.boot import boot as core_boot
+from orberad.kernel.clock import FakeClock
+from orberad.kernel.config import load
+from orberad.kernel.paths import Paths
+from orberad.kernel.store import JsonStore
 
 import standin_bridge
-from actl_job_applications import contributor, rows
-from actl_job_applications.notes import Notes
-from actl_job_applications.settings import Settings
-from actl_job_applications.tracker import Tracker
+from orberad_job_applications import contributor, rows
+from orberad_job_applications.notes import Notes
+from orberad_job_applications.settings import Settings
+from orberad_job_applications.tracker import Tracker
 
 TODAY = "2030-03-15"
 ACTIONS = ("advance", "improve", "submitted", "withdraw", "status")
@@ -66,5 +66,5 @@ def tracker(
         notes=Notes(JsonStore(tmp_path / "notes.json", clock=clock), clock),
         settings=lambda: settings or Settings(),
         clock=clock,
-        log=logging.getLogger("actl.job-applications"),
+        log=logging.getLogger("orberad.job-applications"),
     )

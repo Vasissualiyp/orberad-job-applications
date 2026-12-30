@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import * as P from '../../src/actl_job_applications/static/logic/plot.js';
+import * as P from '../../src/orberad_job_applications/static/logic/plot.js';
 
 /** The box of a primitive, with the text size the layouts assume. */
 function box(p) {

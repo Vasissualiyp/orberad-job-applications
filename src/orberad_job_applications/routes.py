@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from typing import Any
 
-from agentctl_core.web.http import HttpError, Request
+from orberad.web.http import HttpError, Request
 
-from actl_job_applications import rows
-from actl_job_applications.web import body, client, errors, tracker, with_agents
+from orberad_job_applications import rows
+from orberad_job_applications.web import body, client, errors, tracker, with_agents
 
 
 def _app_id(req: Request) -> str:

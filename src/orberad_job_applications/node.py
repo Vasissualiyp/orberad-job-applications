@@ -1,4 +1,5 @@
-"""What `actl mcp` and `actl node call` load: the data core and the fleet tool. No web surfaces."""
+"""What `orberad mcp` and `orberad node call` load: the data core and the fleet tool. No web
+surfaces."""
 
 from __future__ import annotations
 
@@ -12,7 +13,7 @@ class _Node:
     optional = ("command-bridge",)
 
     def register(self, api: Any) -> None:
-        from actl_job_applications import mcp_tool, service
+        from orberad_job_applications import mcp_tool, service
 
         client = service.register(api)
         api.points.contribute("core.mcp_tools", mcp_tool.tool(client, client.links))

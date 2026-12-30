@@ -8,9 +8,9 @@ import zipfile
 
 import pytest
 
-from actl_job_applications import files
-from actl_job_applications.sources import Source, SourceError
-from actl_job_applications.testing import FakeSource, dataset
+from orberad_job_applications import files
+from orberad_job_applications.sources import Source, SourceError
+from orberad_job_applications.testing import FakeSource, dataset
 
 
 def _source(content: dict[str, tuple[str, bytes]], calls: list | None = None) -> Source:

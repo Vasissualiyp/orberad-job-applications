@@ -7,11 +7,11 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from typing import Any
 
-from agentctl_core.kernel.errors import ActlError
-from agentctl_core.web.http import HttpError
+from orberad.kernel.errors import OrberadError
+from orberad.web.http import HttpError
 
-from actl_job_applications.errors import TrackerError
-from actl_job_applications.links import REF_KEY
+from orberad_job_applications.errors import TrackerError
+from orberad_job_applications.links import REF_KEY
 
 SERVICE = "job-applications.client"
 
@@ -47,7 +47,7 @@ def with_agents(req: Any, payload: dict[str, Any]) -> dict[str, Any]:
     """Put the sid of the newest live agent of each application on its row."""
     try:
         cards = req.app.backend.fleet().cards
-    except (ActlError, NotImplementedError):
+    except (OrberadError, NotImplementedError):
         client(req).log.warning("could not read the agents", exc_info=True)
         return payload
     newest: dict[str, Any] = {}

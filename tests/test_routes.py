@@ -108,7 +108,7 @@ def test_a_post_needs_the_csrf_header_and_a_human_act_a_click(served):
         if method != "POST":
             continue
         headers = served.http.headers()
-        del headers["x-actl-csrf"]
+        del headers["x-orberad-csrf"]
         reply = served.http.raw("POST", BASE + path, b"{}", headers)
         assert reply.status == 403, path
     for path in ("apps/ex-007/step", "batch", "apps/ex-007/ask", "apps/ex-007/start"):

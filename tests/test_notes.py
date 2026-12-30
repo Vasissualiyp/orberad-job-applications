@@ -6,11 +6,11 @@ import stat
 import threading
 
 import pytest
-from agentctl_core.kernel.clock import FakeClock
-from agentctl_core.kernel.store import JsonStore
+from orberad.kernel.clock import FakeClock
+from orberad.kernel.store import JsonStore
 
-from actl_job_applications import stages
-from actl_job_applications.notes import Notes, NotesError, clean_tags
+from orberad_job_applications import stages
+from orberad_job_applications.notes import Notes, NotesError, clean_tags
 
 
 @pytest.fixture

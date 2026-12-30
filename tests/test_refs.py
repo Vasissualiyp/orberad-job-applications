@@ -5,12 +5,12 @@ from __future__ import annotations
 from types import SimpleNamespace
 
 import pytest
-from agentctl_core.kernel.clock import FakeClock
-from agentctl_core.kernel.store import JsonStore
+from orberad.kernel.clock import FakeClock
+from orberad.kernel.store import JsonStore
 
-from actl_job_applications import links, refs
-from actl_job_applications.testing import FakeSource
 from helpers import tracker
+from orberad_job_applications import links, refs
+from orberad_job_applications.testing import FakeSource
 
 
 @pytest.fixture
@@ -50,7 +50,7 @@ def _sent(store, typed, **data):
         {"surface": "cli"},
         {"device": ""},
         {"from": "box1/k2"},
-        {"text": "[actl-message from k2] @app:ex-007"},
+        {"text": "[orberad-message from k2] @app:ex-007"},
     ],
 )
 def test_only_a_persons_message_from_the_page_gives(store, data):

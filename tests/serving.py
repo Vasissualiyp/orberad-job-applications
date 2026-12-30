@@ -7,11 +7,11 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from typing import Any
 
-from agentctl_core.testing.web import InProcessServer
-from agentctl_core.web.fixture.backend import FixtureBackend
+from orberad.testing.web import InProcessServer
+from orberad.web.fixture.backend import FixtureBackend
 
-from actl_job_applications.testing import DEMO
 from helpers import plugin_contributors
+from orberad_job_applications.testing import DEMO
 
 BASE = "/api/x/job-applications/"
 

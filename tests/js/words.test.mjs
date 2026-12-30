@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { SCOPES, STATUSES } from '../../src/actl_job_applications/static/logic/stages.js';
+import { SCOPES, STATUSES } from '../../src/orberad_job_applications/static/logic/stages.js';
 import {
   plainLabel,
   SCOPE_WORDS,
   stageWord,
   tagWord,
-} from '../../src/actl_job_applications/static/logic/words.js';
+} from '../../src/orberad_job_applications/static/logic/words.js';
 
 test('every stage and scope has words, never an id alone', () => {
   for (const { status } of STATUSES) assert.ok(stageWord(status));

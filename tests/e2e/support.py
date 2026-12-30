@@ -7,11 +7,11 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
 
-from agentctl_core.testing import plugins, web
+from orberad.testing import plugins, web
 
 ROOT = Path(__file__).resolve().parents[2]
 BASE = "/api/x/job-applications/"
-DEMO = "actl_job_applications.testing:DEMO"
+DEMO = "orberad_job_applications.testing:DEMO"
 CONTRIB = f"{DEMO},ext_sample:FLAKY"
 
 
@@ -50,7 +50,7 @@ def serving(
     source: str = "demo",
     contrib: str = CONTRIB,
 ) -> Iterator[Server]:
-    monkeypatch.setenv("ACTL_HOME", str(tmp_path / "server"))
+    monkeypatch.setenv("ORBERAD_HOME", str(tmp_path / "server"))
     home = plugins.home_with(ROOT, tmp_path / "server")
     (home / "config" / "config.toml").write_text(
         f'[plugins.job-applications]\nsource = "{source}"\n'
@@ -58,9 +58,9 @@ def serving(
     faults = tmp_path / "faults"
     faults.write_text("")
     env = {
-        "ACTL_HOME": str(home),
-        "ACTL_CONTRIB": contrib,
-        "ACTL_JA_FAULTS": str(faults),
+        "ORBERAD_HOME": str(home),
+        "ORBERAD_CONTRIB": contrib,
+        "ORBERAD_JA_FAULTS": str(faults),
         "PYTHONPATH": str(Path(__file__).parent),  # for ext_sample
     }
     with web.ServerProcess("--fixture", "--seed", "0", env=env) as running:

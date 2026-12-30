@@ -7,9 +7,9 @@ import io
 import json
 from typing import Any
 
-from agentctl_core.kernel.clock import Clock, SystemClock, iso
+from orberad.kernel.clock import Clock, SystemClock, iso
 
-from actl_job_applications.testing import area
+from orberad_job_applications.testing import area
 
 _EXIT_KINDS = ("forbidden", "not_found", "usage", "unsupported")  # never answered from the cache
 

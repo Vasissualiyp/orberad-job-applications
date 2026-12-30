@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import * as T from '../../src/actl_job_applications/static/logic/format.js';
+import * as T from '../../src/orberad_job_applications/static/logic/format.js';
 
 const due = (days_left, extra = {}) => ({
   deadline: '2030-03-20',

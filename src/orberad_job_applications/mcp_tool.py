@@ -9,14 +9,14 @@ from __future__ import annotations
 import time
 from typing import Any
 
-from agentctl_core.agents import rates
-from agentctl_core.kernel.clock import parse
-from agentctl_core.kernel.contrib import McpTool
-from agentctl_core.kernel.errors import RateLimited
+from orberad.agents import rates
+from orberad.kernel.clock import parse
+from orberad.kernel.contrib import McpTool
+from orberad.kernel.errors import RateLimited
 
-from actl_job_applications import stages
-from actl_job_applications.errors import TrackerError
-from actl_job_applications.links import REF_KEY, Links
+from orberad_job_applications import stages
+from orberad_job_applications.errors import TrackerError
+from orberad_job_applications.links import REF_KEY, Links
 
 NAME = "job-applications_read"
 REFUSAL = (

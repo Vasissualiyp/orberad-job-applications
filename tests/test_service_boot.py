@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from actl_job_applications import service, stages
-from actl_job_applications.sources import SOURCES_POINT
-from actl_job_applications.testing import DEMO
 from helpers import boot, plugin_contributors
+from orberad_job_applications import service, stages
+from orberad_job_applications.sources import SOURCES_POINT
+from orberad_job_applications.testing import DEMO
 
 
 def _client(booted):

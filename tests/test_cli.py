@@ -1,4 +1,4 @@
-"""`actl job-applications`, over the real command-bridge and its fake program."""
+"""`orberad job-applications`, over the real command-bridge and its fake program."""
 
 from __future__ import annotations
 
@@ -6,9 +6,9 @@ import json
 import stat
 
 import pytest
-from agentctl_core.testing import plugins
+from orberad.testing import plugins
 
-from process_helpers import actl
+from process_helpers import orberad
 from test_contract import AREA, ROOT
 
 
@@ -16,13 +16,13 @@ from test_contract import AREA, ROOT
 def env(bridge_tree, request, tmp_path):
     fake = request.getfixturevalue("fake_bridge")  # there only with the bridge
     fake.area("apps", AREA)
-    home = plugins.home_with([ROOT, bridge_tree], tmp_path / "actl-cli")
+    home = plugins.home_with([ROOT, bridge_tree], tmp_path / "orberad-cli")
     fake.write_config(home)
-    return {"ACTL_HOME": str(home)}
+    return {"ORBERAD_HOME": str(home)}
 
 
 def _run(env, *args):
-    return actl(env, "job-applications", *args)
+    return orberad(env, "job-applications", *args)
 
 
 def test_ls_and_show(env):
@@ -63,6 +63,6 @@ def test_sources_and_exit_codes(env):
 
 def test_every_verb_is_refused_inside_an_agent(env):
     for args in (("ls",), ("show", "ex-007"), ("get", "ex-007", "answers.md"), ("sources",)):
-        done = actl({**env, "ACTL_AGENT": "fake-somebody"}, "job-applications", *args)
+        done = orberad({**env, "ORBERAD_AGENT": "fake-somebody"}, "job-applications", *args)
         assert done.returncode == 3, args
         assert "Example" not in done.stdout + done.stderr

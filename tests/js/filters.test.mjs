@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import * as F from '../../src/actl_job_applications/static/logic/filters.js';
-import { ORDER } from '../../src/actl_job_applications/static/logic/stages.js';
+import * as F from '../../src/orberad_job_applications/static/logic/filters.js';
+import { ORDER } from '../../src/orberad_job_applications/static/logic/stages.js';
 
 const row = (id, status, extra = {}) => ({
   id,

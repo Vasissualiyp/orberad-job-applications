@@ -1,6 +1,6 @@
-# actl-job-applications
+# orberad-job-applications
 
-A plugin of [agentctl-core](https://github.com/Vasissualiyp/agentctl-core): one page with the job applications your
+A plugin of [Orberad](https://github.com/Vasissualiyp/orberad): one page with the job applications your
 assistant tracks, with their materials, charts and next steps.
 
 ![The Applications page: a table with stage, materials, progress, company, scores, deadline and tags](docs/screenshots/list.png)
@@ -19,60 +19,60 @@ assistant tracks, with their materials, charts and next steps.
 - On a desktop an application can be dragged onto a stage or onto the zones at the foot of the
   page, and into a message box as `@app:ID` when a chat is open beside the page. On a phone the
   same things are buttons in the detail.
-- A fleet tool and the command `actl job-applications`.
+- A fleet tool and the command `orberad job-applications`.
 
 The plugin owns no application data. The source (normally your assistant) is the only one that changes a stage or a
 file. The plugin never sends anything to an employer.
 
 ## What you need
 
-- agentctl-core 1.13 or newer (below 2).
+- Orberad 1.13 or newer (below 2).
 - A source of applications. The built-in one needs the plugin
-  [command-bridge](https://github.com/Vasissualiyp/actl-command-bridge) and a program of yours (your assistant) that
+  [command-bridge](https://github.com/Vasissualiyp/orberad-command-bridge) and a program of yours (your assistant) that
   offers the area `apps`, described in [docs/contract.md](docs/contract.md). Another plugin can add a source of its own.
 
 Without a source the page says what to set, and nothing runs.
 
 ## Install
 
-1. Install [agentctl-core](https://github.com/Vasissualiyp/agentctl-core).
+1. Install [Orberad](https://github.com/Vasissualiyp/orberad).
 2. Add the bridge, then this plugin:
 
    ```sh
-   actl plugin add https://github.com/Vasissualiyp/actl-command-bridge
-   actl plugin add https://github.com/Vasissualiyp/actl-job-applications
+   orberad plugin add https://github.com/Vasissualiyp/orberad-command-bridge
+   orberad plugin add https://github.com/Vasissualiyp/orberad-job-applications
    ```
 
-3. Name your program in `~/.config/agentctl-core/config.toml`
-   ([how the bridge runs it](https://github.com/Vasissualiyp/actl-command-bridge#configuration)):
+3. Name your program in `~/.config/orberad/config.toml`
+   ([how the bridge runs it](https://github.com/Vasissualiyp/orberad-command-bridge#configuration)):
 
    ```toml
    [plugins.command-bridge]
    command = ["my-assistant"]
    ```
 
-4. Run `actl web restart`.
-5. In a terminal, `actl job-applications sources` lists the sources and whether each is available. On the web, open
+4. Run `orberad web restart`.
+5. In a terminal, `orberad job-applications sources` lists the sources and whether each is available. On the web, open
    **Applications** (under More, or press `g b`).
 
-**From a checkout** instead of `actl plugin add`, name the directories in `config.toml`, then restart:
+**From a checkout** instead of `orberad plugin add`, name the directories in `config.toml`, then restart:
 
 ```toml
 [plugins]
-paths = ["/home/alice/src/actl-command-bridge", "/home/alice/src/actl-job-applications"]
+paths = ["/home/alice/src/orberad-command-bridge", "/home/alice/src/orberad-job-applications"]
 ```
 
 **Update, switch off, remove:**
 
 ```sh
-actl plugin update job-applications
-actl plugin disable job-applications       # and: actl plugin enable job-applications
-actl plugin remove job-applications        # keeps its settings and state; --purge deletes them
-actl web restart                # after any of these
+orberad plugin update job-applications
+orberad plugin disable job-applications       # and: orberad plugin enable job-applications
+orberad plugin remove job-applications        # keeps its settings and state; --purge deletes them
+orberad web restart                # after any of these
 ```
 
 A directory named in `paths` cannot be removed with `remove`: take it out of the file. See
-[Plugins](https://github.com/Vasissualiyp/agentctl-core/blob/main/docs/plugins.md).
+[Plugins](https://github.com/Vasissualiyp/orberad/blob/main/docs/plugins.md).
 
 ## Use it
 
@@ -104,7 +104,7 @@ applications come from, which machine and agent are started, and what agents may
 | `prompt_preamble` | empty | a sentence added to every start prompt, up to 1000 characters |
 | `agent_tools` | `false` | let agents read every application (not shown on the Settings page) |
 
-**Also from the web page** (a change counts from the next start of the server, `actl web restart`):
+**Also from the web page** (a change counts from the next start of the server, `orberad web restart`):
 
 | setting | default | meaning |
 |---|---|---|
@@ -152,7 +152,7 @@ first prompt itself carries the public facts of that one application, marked as 
 
 ## Command line
 
-`actl job-applications ls [--scope S] [--fresh]`, `show ID`, `get ID KEY [-o FILE]` and
+`orberad job-applications ls [--scope S] [--fresh]`, `show ID`, `get ID KEY [-o FILE]` and
 `sources`, each with `--json`. Inside an agent the command is refused.
 
 ## Bridge area `apps`
@@ -173,19 +173,19 @@ service: [docs/for-plugins.md](docs/for-plugins.md).
 
 ## Development
 
-A fresh clone needs `agentctl-core` installed with its `dev` extra, and `actl-command-bridge`
-cloned beside this directory (or named by `ACTL_BRIDGE`). Tests that need it are skipped without
+A fresh clone needs `orberad` installed with its `dev` extra, and `orberad-command-bridge`
+cloned beside this directory (or named by `ORBERAD_BRIDGE`). Tests that need it are skipped without
 it. No `PYTHONPATH` and no installation of this plugin. The browser tests need Playwright's
 Chromium, and the test on a real server needs `tmux`.
 
 ```sh
-uv pip install -e '../agentctl-core[dev]'
+uv pip install -e '../orberad[dev]'
 npm ci                          # for the lint step
 python -m pytest                # every test, the browser ones too
 python -m pytest -m "not e2e"   # without the browser
 scripts/check fast              # lint, unit and JavaScript tests; PYTHON names the interpreter
 scripts/check e2e               # browser tests; pictures go to tests/e2e/shots
-actl plugin check .
+orberad plugin check .
 ```
 
 ## Licence

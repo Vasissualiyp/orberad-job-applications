@@ -1,4 +1,4 @@
-"""The command `actl job-applications`. Core refuses all of it inside an agent."""
+"""The command `orberad job-applications`. Core refuses all of it inside an agent."""
 
 from __future__ import annotations
 
@@ -9,9 +9,9 @@ import re
 import sys
 from typing import Any, TextIO
 
-from actl_job_applications import stages
-from actl_job_applications.errors import TrackerError
-from actl_job_applications.service import CLIENT_SERVICE
+from orberad_job_applications import stages
+from orberad_job_applications.errors import TrackerError
+from orberad_job_applications.service import CLIENT_SERVICE
 
 _EXIT = {"bad_request": 2, "not_text": 2, "not_found": 4, "upstream": 1}
 _REFUSED = 3
@@ -113,7 +113,7 @@ class Command:
                 found = {"error": error.message, "code": error.code}
                 print(json.dumps(found), file=sys.stderr)
             else:
-                print(f"actl job-applications: {_clean(error.message)}", file=sys.stderr)
+                print(f"orberad job-applications: {_clean(error.message)}", file=sys.stderr)
             return status
 
 

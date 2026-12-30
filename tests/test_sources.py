@@ -3,12 +3,12 @@
 from __future__ import annotations
 
 import pytest
-from agentctl_core.kernel.errors import PointError
-from agentctl_core.kernel.points import Points
+from orberad.kernel.errors import PointError
+from orberad.kernel.points import Points
 
-from actl_job_applications import sources
-from actl_job_applications.testing import FakeSource
 from helpers import boot, plugin_contributors
+from orberad_job_applications import sources
+from orberad_job_applications.testing import FakeSource
 
 
 class _Api:

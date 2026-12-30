@@ -5,11 +5,11 @@ from __future__ import annotations
 import io
 
 import pytest
-from agentctl_core.kernel.clock import FakeClock
+from orberad.kernel.clock import FakeClock
 
 import standin_bridge
-from actl_job_applications import bridge_source
-from actl_job_applications.sources import SourceError
+from orberad_job_applications import bridge_source
+from orberad_job_applications.sources import SourceError
 
 
 @pytest.fixture

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import * as S from '../../src/actl_job_applications/static/logic/sort.js';
+import * as S from '../../src/orberad_job_applications/static/logic/sort.js';
 
 const ids = (rows) => rows.map((r) => r.id);
 

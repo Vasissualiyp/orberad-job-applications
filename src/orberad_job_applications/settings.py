@@ -11,7 +11,7 @@ import re
 from dataclasses import dataclass, fields
 from typing import Any
 
-from agentctl_core.kernel import log
+from orberad.kernel import log
 
 _reported: set[str] = set()
 
