@@ -1,0 +1,29 @@
+manifest = 1
+id = "job-applications"
+name = "Job applications"
+version = "0.1.0"
+description = "A tracker for job applications: stages, materials, charts and next steps."
+license = "AGPL-3.0-or-later"
+
+[requires]
+core = ">=1.13,<2"
+
+[optional]
+command-bridge = ">=0.1,<1"
+
+[python]
+dependencies = []
+
+[system]
+commands = []
+services = []
+
+[uses]
+# The plugin opens no connection itself: application data comes through its source.
+network = []
+files = ["<state>/plugins/job-applications (your tags and stars, which application an agent was given)"]
+programs = ["your assistant, through the command-bridge plugin"]
+
+[entry]
+python = "actl_job_applications:contributor"
+node = "actl_job_applications.node:contributor"

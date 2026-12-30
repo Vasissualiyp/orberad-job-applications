@@ -1,0 +1,286 @@
+{
+  "STATUSES": [
+    [
+      "new",
+      "not started",
+      "○",
+      "neutral"
+    ],
+    [
+      "prep",
+      "in progress",
+      "◐",
+      "active"
+    ],
+    [
+      "review",
+      "awaiting your review",
+      "◉",
+      "active"
+    ],
+    [
+      "ready",
+      "ready to send",
+      "✓",
+      "active"
+    ],
+    [
+      "applied",
+      "applied",
+      "➤",
+      "good"
+    ],
+    [
+      "interview",
+      "interviewing",
+      "☎",
+      "good"
+    ],
+    [
+      "offer",
+      "offer",
+      "★",
+      "good"
+    ],
+    [
+      "rejected",
+      "rejected",
+      "✗",
+      "bad"
+    ],
+    [
+      "withdrawn",
+      "withdrawn",
+      "–",
+      "neutral"
+    ],
+    [
+      "cancelled",
+      "cancelled: closed before you applied",
+      "⊘",
+      "neutral"
+    ]
+  ],
+  "ORDER": {
+    "new": 0,
+    "prep": 1,
+    "review": 2,
+    "ready": 3,
+    "applied": 4,
+    "interview": 5,
+    "offer": 6,
+    "rejected": 7,
+    "withdrawn": 8,
+    "cancelled": 9
+  },
+  "APPLIED": 4,
+  "MATERIAL_STAGES": [
+    [
+      "not_written",
+      "not written",
+      "□",
+      "neutral"
+    ],
+    [
+      "written",
+      "written",
+      "✎",
+      "active"
+    ],
+    [
+      "improved",
+      "improved",
+      "✦",
+      "active"
+    ],
+    [
+      "verified",
+      "verified by you",
+      "✔",
+      "good"
+    ]
+  ],
+  "PROGRESS": [
+    [
+      "obtained",
+      "posting obtained",
+      0
+    ],
+    [
+      "verified",
+      "posting read",
+      25
+    ],
+    [
+      "drafted",
+      "materials drafted",
+      50
+    ],
+    [
+      "improved",
+      "materials improved",
+      75
+    ],
+    [
+      "applied",
+      "application sent",
+      100
+    ]
+  ],
+  "AUTO_TAGS": [
+    "due-7d",
+    "overdue",
+    "flags",
+    "later",
+    "no-letter",
+    "unseen",
+    "check",
+    "advice"
+  ],
+  "SCOPES": [
+    "active",
+    "review",
+    "submitted",
+    "queue",
+    "closed",
+    "all"
+  ],
+  "HIDDEN_IN_ACTIVE": [
+    "applied",
+    "interview",
+    "offer"
+  ],
+  "FUNNEL": [
+    [
+      "Tracked",
+      0
+    ],
+    [
+      "Started",
+      1
+    ],
+    [
+      "Drafted",
+      2
+    ],
+    [
+      "Ready",
+      3
+    ],
+    [
+      "Applied",
+      4
+    ],
+    [
+      "Interview",
+      5
+    ],
+    [
+      "Offer",
+      6
+    ]
+  ],
+  "ID_RE": "^[A-Za-z0-9_.-]{1,64}$",
+  "KEY_RE": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,79}$",
+  "TAG_RE": "^[a-z0-9][a-z0-9+_-]{0,23}$",
+  "ACTION_RE": "^[a-z][a-z0-9_-]{0,23}$",
+  "SCORE_KEY_RE": "^[a-z][a-z0-9_]{0,15}$",
+  "MAX_TAGS": 8,
+  "MAX_ALL_TAGS": 100,
+  "NOTES_KEEP_DAYS": 180,
+  "PENDING_HOURS": 6,
+  "FILE_GROUPS": [
+    "materials",
+    "final",
+    "posting",
+    "notes",
+    "other"
+  ],
+  "FILE_ROLES": [
+    "resume",
+    "letter",
+    "answers",
+    "posting",
+    "notes",
+    "other"
+  ],
+  "WELL_KNOWN_ACTIONS": [
+    "submitted",
+    "withdraw",
+    "status"
+  ],
+  "TAG_SAMPLES": [
+    [
+      "remote-ok",
+      "remote-ok"
+    ],
+    [
+      "  Remote-OK  ",
+      "remote-ok"
+    ],
+    [
+      "c++",
+      "c++"
+    ],
+    [
+      "a_b",
+      "a_b"
+    ],
+    [
+      "7days",
+      "7days"
+    ],
+    [
+      "xxxxxxxxxxxxxxxxxxxxxxxx",
+      "xxxxxxxxxxxxxxxxxxxxxxxx"
+    ],
+    [
+      "xxxxxxxxxxxxxxxxxxxxxxxxx",
+      ""
+    ],
+    [
+      "-lead",
+      ""
+    ],
+    [
+      "+lead",
+      ""
+    ],
+    [
+      "two words",
+      ""
+    ],
+    [
+      "dot.ted",
+      ""
+    ],
+    [
+      "émigré",
+      ""
+    ],
+    [
+      "<b>",
+      ""
+    ],
+    [
+      "",
+      ""
+    ],
+    [
+      "unseen",
+      ""
+    ],
+    [
+      "Due-7d",
+      ""
+    ],
+    [
+      "no-letter",
+      ""
+    ],
+    [
+      "advice",
+      ""
+    ]
+  ]
+}

@@ -1,0 +1,8 @@
+node_modules/
+test-results/
+package-lock.json
+*.md
+*.toml
+.ruff_cache/
+.pytest_cache/
+tests/fixtures/
