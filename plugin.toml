@@ -9,7 +9,7 @@ license = "AGPL-3.0-or-later"
 core = ">=1.13,<2"
 
 [optional]
-command-bridge = ">=0.1,<1"
+command-bridge = ">=0.2,<1"
 
 [python]
 dependencies = []

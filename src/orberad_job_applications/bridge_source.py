@@ -12,14 +12,35 @@ from orberad_job_applications.sources import Source, SourceError
 _SHOW_TTL = 30
 _ASK_TIMEOUT = 20
 _EXPIRED = 1e-9
-# Recorded in the bridge's audit line. Downloads take no such argument.
+# Recorded in the bridge's audit line.
 _CALLER = "job-applications"
+OUTDATED = (
+    "The command-bridge plugin is too old: version 0.2 or newer is needed "
+    "(orberad plugin update command-bridge)."
+)
 _FEATURES = (
     ("files", "apps.file"),
     ("steps", "apps.step"),
     ("batches", "apps.batch"),
     ("ask", "ask"),
 )
+
+
+def outdated() -> Source:
+    """The source "assistant" when the bridge is too old: it only says so."""
+
+    def refuse(*_args: Any) -> dict[str, Any]:
+        raise SourceError("not_configured", OUTDATED)
+
+    return Source(
+        id="assistant",
+        label="Your assistant",
+        list=refuse,
+        show=refuse,
+        available=lambda: False,
+        features=frozenset,
+        why=OUTDATED,
+    )
 
 
 def make(client: Any, *, ttl: Callable[[], int] = lambda: 60) -> Source:
@@ -49,7 +70,11 @@ def make(client: Any, *, ttl: Callable[[], int] = lambda: 60) -> Source:
     def fetch(app_id: str, key: str, out: BinaryIO, max_bytes: int) -> dict[str, Any]:
         with translated():
             env = client.fetch(
-                "apps.file", {"id": app_id, "key": key}, out=out, max_bytes=max_bytes
+                "apps.file",
+                {"id": app_id, "key": key},
+                out=out,
+                max_bytes=max_bytes,
+                context_source=_CALLER,
             )
         return {name: env.get(name) for name in ("name", "mime", "bytes")}
 

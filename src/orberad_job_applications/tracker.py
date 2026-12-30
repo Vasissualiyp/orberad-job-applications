@@ -142,7 +142,7 @@ class Tracker(Steps):
             "source": {"id": shown.id, "label": shown.label} if shown else None,
             "features": sorted(offered),
             "stale": stale,
-            "error": {"code": error, "text": TEXT[error]} if error else None,
+            "error": {"code": error, "text": self._text(source, error)} if error else None,
             **derive.summary(apps),
             "scores": meta["scores"],
             "actions": meta["actions"],
@@ -155,6 +155,11 @@ class Tracker(Steps):
             "notes_rev": notes["rev"],
         }
         return payload, known
+
+    @staticmethod
+    def _text(source: Source | None, error: str) -> str:
+        own = source.why if source is not None and error == "not_configured" else ""
+        return own or TEXT[error]
 
     def view(self, *, fresh: bool = False, cached_only: bool = False) -> dict[str, Any]:
         """The list payload. A failing source is a field of it, never an exception."""

@@ -47,8 +47,10 @@ def test_every_call_names_the_plugin(client, source):
     source.step({"id": "ex-012", "action": "improve"}, True, None)
     source.batch({"kind": "draft", "n": 2}, True)
     source.ask({"text": "hello"})
+    source.fetch("ex-007", "resume.pdf", io.BytesIO(), 10**6)
+    assert _verbs(client)[-1] == "apps.file"
     assert {r["context_source"] for _, r in client.calls} == {"job-applications"}
-    assert client.calls[-1][1]["timeout"] == 20
+    assert client.calls[-2][1]["timeout"] == 20
     assert client.calls[0][1]["params"] == {"queue": 3}
 
 

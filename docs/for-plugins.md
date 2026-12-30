@@ -16,7 +16,7 @@
 **Server points**
 
 - `job-applications.sources`: `orberad_job_applications.sources.Source(id, label, list, show,
-  available, features, fetch, step, batch, ask, cached_list)`; the answers have the shapes of
+  available, features, fetch, step, batch, ask, cached_list, why)`; the answers have the shapes of
   [contract.md](contract.md), and errors are `SourceError(kind, message)`.
 - `job-applications.row_fields`: `RowField(id, fn, budget_ms=50)`; `fn(rows)` returns
   `{app_id: small dict}`, which lands in `row.x[id]`.

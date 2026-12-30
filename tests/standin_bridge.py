@@ -94,8 +94,9 @@ class StandinClient:
         out: io.IOBase,
         max_bytes: int,
         timeout: float | None = None,
+        context_source: str = "",
     ) -> dict[str, Any]:
-        env, data = self._run(verb, {"params": params or {}})
+        env, data = self._run(verb, {"params": params or {}, "context_source": context_source})
         if len(data) > max_bytes:
             raise Error("upstream", "file too large")
         out.write(data)
@@ -133,7 +134,7 @@ class Contributor:
     optional = ()
 
     def register(self, api: Any) -> None:
-        api.services.provide("command-bridge.client", StandinClient(api.clock), version="1.0")
+        api.services.provide("command-bridge.client", StandinClient(api.clock), version="1.1")
 
 
 CONTRIBUTOR = Contributor()

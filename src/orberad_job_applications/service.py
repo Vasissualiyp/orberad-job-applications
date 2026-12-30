@@ -129,9 +129,11 @@ def register(api: Any) -> Client:
 
     def ready(booted: Any) -> None:
         late.file = booted.config.section("plugins.job-applications")
-        bridge = booted.services.get(_BRIDGE_SERVICE, ">=1,<2")
+        bridge = booted.services.get(_BRIDGE_SERVICE, ">=1.1,<2")  # 1.1: fetch names us
         if bridge is not None:
             late.builtin = (bridge_source.make(bridge, ttl=lambda: current().refresh_s),)
+        elif booted.services.get(_BRIDGE_SERVICE, "<1.1") is not None:
+            late.builtin = (bridge_source.outdated(),)
         late.booted = booted
 
     api.on_ready(ready)

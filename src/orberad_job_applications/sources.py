@@ -60,6 +60,7 @@ class Source:
     batch: Callable[[dict[str, Any], bool], dict[str, Any]] | None = None
     ask: Callable[[dict[str, Any]], dict[str, Any]] | None = None
     cached_list: Callable[[], dict[str, Any] | None] | None = None  # the last answer, no call
+    why: str = ""  # said to the person in place of the usual text when it is "not_configured"
 
 
 @dataclass(frozen=True)

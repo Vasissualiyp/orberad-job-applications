@@ -4,10 +4,22 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
+
+import standin_bridge
 from helpers import boot, plugin_contributors
 from orberad_job_applications import service, stages
+from orberad_job_applications.errors import TrackerError
 from orberad_job_applications.sources import SOURCES_POINT
 from orberad_job_applications.testing import DEMO
+
+
+class OldBridge(standin_bridge.Contributor):
+    """The bridge before `fetch` took a caller."""
+
+    def register(self, api):
+        client = standin_bridge.StandinClient(api.clock)
+        api.services.provide("command-bridge.client", client, version="1.0")
 
 
 def _client(booted):
@@ -56,6 +68,23 @@ def test_without_a_bridge(tmp_path):
     client = _client(booted)
     assert not client.available()
     assert client.tracker.view()["error"]["code"] == "not_configured"
+
+
+def test_an_older_bridge_is_named_as_the_reason(tmp_path):
+    booted = boot(tmp_path, extra=[OldBridge(), *plugin_contributors(bridge="none")])
+    client = _client(booted)
+    view = client.tracker.view()
+    assert not client.available() and view["source"] is None and view["apps"] == []
+    assert view["error"]["code"] == "not_configured"
+    assert "orberad plugin update command-bridge" in view["error"]["text"]
+    with pytest.raises(TrackerError) as caught:
+        client.get("ex-007")
+    assert "command-bridge plugin is too old" in caught.value.message
+
+
+def test_an_older_bridge_does_not_stand_before_another_source(tmp_path):
+    booted = boot(tmp_path, extra=[OldBridge(), *plugin_contributors(bridge="none"), DEMO])
+    assert _client(booted).tracker.source().id == "demo"
 
 
 def test_disabled_bridge_is_fine(tmp_path):

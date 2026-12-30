@@ -30,7 +30,7 @@ file. The plugin never sends anything to an employer.
 
 - Orberad 1.13 or newer (below 2).
 - A source of applications. The built-in one needs the plugin
-  [command-bridge](https://github.com/Vasissualiyp/orberad-command-bridge) and a program of yours (your assistant) that
+  [command-bridge](https://github.com/Vasissualiyp/orberad-command-bridge) 0.2 or newer and a program of yours (your assistant) that
   offers the area `apps`, described in [docs/contract.md](docs/contract.md). Another plugin can add a source of its own.
 
 Without a source the page says what to set, and nothing runs.
@@ -44,6 +44,9 @@ Without a source the page says what to set, and nothing runs.
    orberad plugin add https://github.com/Vasissualiyp/orberad-command-bridge
    orberad plugin add https://github.com/Vasissualiyp/orberad-job-applications
    ```
+
+   A bridge installed before must be 0.2 or newer (`orberad plugin update command-bridge`); with an older one
+   the page says so and shows no applications.
 
 3. Name your program in `~/.config/orberad/config.toml`
    ([how the bridge runs it](https://github.com/Vasissualiyp/orberad-command-bridge#configuration)):
