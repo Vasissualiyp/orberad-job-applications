@@ -1,5 +1,7 @@
 # orberad-job-applications
 
+<img src="docs/orberad.svg" align="right" width="72" alt="The logo of Orberad">
+
 A plugin of [Orberad](https://github.com/Vasissualiyp/orberad): one page with the job applications your
 assistant tracks, with their materials, charts and next steps.
 
